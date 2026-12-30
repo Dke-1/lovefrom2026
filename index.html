@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 оныг хамтдаа угтаж байгаад баярлалаа</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts with Full Mongolian Cyrillic (ө, ү) Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Manrope"', 'sans-serif'],
+                        hand: ['"Bad Script"', '"Playfair Display"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        sand: '#F5EFE6',
+                        blush: '#F4E4E4',
+                        rosewood: '#B76E79',
+                        gold: '#C5A059',
+                        charcoal: '#2D2926',
+                        muted: '#6E665F'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2D2926;
+            overflow-x: hidden;
+        }
+
+        /* Subtle warm paper texture */
+        .paper-texture {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Aged vintage letter paper */
+        .vintage-paper {
+            background-color: #F6EBD7;
+            background-image:
+                radial-gradient(ellipse at top left, rgba(186, 151, 102, 0.22), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(168, 129, 78, 0.25), transparent 65%),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 37px,
+                    rgba(139, 109, 71, 0.14) 38px
+                );
+            box-shadow:
+                inset 0 0 45px rgba(139, 105, 62, 0.22),
+                0 18px 40px -12px rgba(45, 41, 38, 0.18);
+            border: 1px solid rgba(166, 132, 86, 0.35);
+        }
+
+        /* Realistic Envelope Styling */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 16 / 10.5;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #EFE2C9 0%, #E3D1B0 100%);
+            border-radius: 16px;
+            box-shadow: 0 20px 45px -12px rgba(45, 41, 38, 0.18), inset 0 0 30px rgba(166, 132, 86, 0.18);
+            border: 1px solid rgba(166, 132, 86, 0.35);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(45, 41, 38, 0.24), inset 0 0 30px rgba(166, 132, 86, 0.22);
+        }
+        .envelope-sides {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top right, rgba(214, 193, 156, 0.65) 49.5%, transparent 50.5%),
+                linear-gradient(to top left, rgba(214, 193, 156, 0.65) 49.5%, transparent 50.5%);
+            pointer-events: none;
+        }
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #EADAC0 0%, #DFCCA9 100%);
+            clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+            filter: drop-shadow(0 -2px 4px rgba(87, 65, 38, 0.12));
+            pointer-events: none;
+        }
+        .envelope-flap {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #F4E8D1 0%, #E5D3B3 100%);
+            clip-path: polygon(0 0, 50% 56%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 4px 6px rgba(87, 65, 38, 0.16));
+            z-index: 2;
+        }
+        .envelope-wrapper.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #B84A58, #7D2631);
+            box-shadow: 0 6px 16px rgba(92, 24, 33, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+            border: 3px solid rgba(138, 43, 55, 0.8);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, opacity 0.4s ease;
+        }
+        .envelope-wrapper:hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .envelope-wrapper.opening .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        /* Vinyl spin & voice wave animation */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 8s linear infinite;
+        }
+        .paused-spin {
+            animation-play-state: paused;
+        }
+
+        @keyframes waveBar {
+            0%, 100% { height: 6px; }
+            50% { height: 20px; }
+        }
+        .voice-bar {
+            width: 3px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #B76E79;
+            transition: height 0.2s ease;
+        }
+        .voice-playing .voice-bar {
+            animation: waveBar 0.85s ease-in-out infinite;
+        }
+
+        /* Paper plane gliding across 426 km route */
+        @keyframes flyRoutePlane {
+            0% {
+                left: 4%;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.85);
+            }
+            12% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, calc(-50% - 3px)) scale(1.05);
+            }
+            88% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                left: 96%;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.85);
+            }
+        }
+        .route-plane {
+            animation: flyRoutePlane 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        /* Polaroid shadow */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 14px 14px 20px 14px;
+            box-shadow: 0 12px 32px -8px rgba(45, 41, 38, 0.08), 0 4px 12px -2px rgba(45, 41, 38, 0.04);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .polaroid-card:hover {
+            transform: translateY(-4px) rotate(0deg) !important;
+        }
+
+        /* Fade in utility */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2D5C5;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush selection:text-charcoal">
+
+    <!-- Background Audio Element (song1.mp3 -> song8.mp3) -->
+    <audio id="bg-audio" preload="auto"></audio>
+
+    <!-- Personal Voice Note Audio Element (voice.mp3) -->
+    <audio id="voice-audio" src="voice.mp3" preload="metadata"></audio>
+
+    <!-- ==========================================
+         1. MIDNIGHT FIREWORKS INTRO OVERLAY
+    =========================================== -->
+    <div id="fireworks-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07090F] transition-opacity duration-1000 overflow-hidden">
+        <!-- Muted Firework Video Background -->
+        <video id="fireworkVideo" src="firework.mp4" autoplay loop muted playsinline
+            class="absolute inset-0 w-full h-full object-cover pointer-events-none"></video>
+
+        <!-- Fallback Golden-White Fireworks Canvas -->
+        <canvas id="fireworks-canvas" class="hidden absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+        <!-- Soft Dark Radial Vignette -->
+        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(7,9,15,0.38)_0%,rgba(7,9,15,0.78)_100%)]"></div>
+
+        <!-- Direct Title Over Fireworks -->
+        <div class="relative z-10 text-center px-6 max-w-2xl mx-auto pointer-events-none">
+            <h1 class="font-serif text-4xl sm:text-6xl text-white font-semibold tracking-tight leading-[1.2] mb-10 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+                2027 оныг хамтдаа угтаж байгаад баярлалаа
+            </h1>
+        </div>
+
+        <!-- Emoji Button -->
+        <button id="enter-site-btn" onclick="enterMainSite()" aria-label="Нээх"
+            class="relative z-10 pointer-events-auto w-16 h-16 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-2xl sm:text-3xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-[0_0_32px_rgba(255,255,255,0.22)]">
+            💌
+        </button>
+
+        <!-- Discreet button to test local firework video inside Preview -->
+        <label id="pick-video-btn" class="absolute bottom-6 left-6 z-10 cursor-pointer px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] text-white/75 hover:text-white transition backdrop-blur-sm">
+            🎬 Салют бичлэг сонгох
+            <input type="file" accept="video/*" class="hidden" onchange="loadCustomFireworkVideo(event)">
+        </label>
+    </div>
+
+    <!-- ==========================================
+         MAIN PEACEFUL WARM CONTENT
+    =========================================== -->
+    <main id="main-content" class="paper-texture relative min-h-screen pb-20">
+
+        <!-- Soft Floating Snow & Golden Dust Canvas -->
+        <canvas id="ambient-particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- Continuous Vertical Golden Thread Connecting All Sections -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-20 bottom-14 flex justify-center z-0">
+            <div class="w-px h-full bg-gradient-to-b from-transparent via-gold/35 to-transparent"></div>
+        </div>
+
+        <!-- Top Right Controls: Fireworks Replay & Discreet Background Music Pill -->
+        <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+            <div id="mini-player-pill" class="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-gold/25 shadow-sm text-xs text-charcoal">
+                <span id="mini-disc" class="inline-block w-2.5 h-2.5 rounded-full bg-rosewood animate-spin-slow paused-spin"></span>
+                <span id="mini-track-name" class="max-w-[140px] sm:max-w-[185px] truncate font-medium text-charcoal/85">
+                    Choidog - Taaraldah baih
+                </span>
+                <button onclick="toggleBgAudio()" id="mini-play-btn" title="Тоглуулах / Зогсоох" class="text-rosewood hover:opacity-75 font-semibold px-1">
+                    ❚❚
+                </button>
+                <button onclick="nextBgTrack()" title="Дараагийн дуу" class="text-muted hover:text-charcoal">
+                    ⏭
+                </button>
+            </div>
+
+            <button onclick="triggerFireworksReplay()" title="Салют дахин харах"
+                class="p-2.5 rounded-full bg-white/90 backdrop-blur-md border border-gold/25 text-muted hover:text-rosewood shadow-sm transition hover:scale-105">
+                🎆
+            </button>
+        </div>
+
+        <!-- ==========================================
+             POETIC LINE 1
+        =========================================== -->
+        <div class="reveal-section relative z-10 pt-24 sm:pt-28 pb-3 px-6 max-w-2xl mx-auto text-center">
+            <div class="inline-block bg-cream/90 backdrop-blur-sm px-6 py-3 rounded-3xl border border-gold/15">
+                <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 tracking-wide">
+                    «Чи миний үүлэн үст»
+                </p>
+                <p class="font-serif italic text-base sm:text-lg text-rosewood/90 mt-1 tracking-wide">
+                    «Би чиний wonderwall байгаасай»
+                </p>
+            </div>
+        </div>
+
+        <!-- Golden Thread Node -->
+        <div aria-hidden="true" class="relative z-10 flex justify-center py-2">
+            <span class="w-1.5 h-1.5 rotate-45 bg-gold/60"></span>
+        </div>
+
+        <!-- ==========================================
+             2. STATS SECTION (446 & 434 хоног + Live Clock)
+        =========================================== -->
+        <section id="stats" class="reveal-section relative z-10 py-4 px-6 max-w-2xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Stat 1 with Live Ticking Clock -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 text-center border border-gold/20 shadow-[0_8px_30px_rgb(0,0,0,0.03)] flex flex-col items-center justify-center">
+                    <div class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mb-1.5">
+                        446 <span class="text-xl font-normal text-muted">хоног</span>
+                    </div>
+                    <p class="text-sm text-muted mb-3">
+                        Анх чамайг хараад
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sand/80 border border-gold/25 text-xs font-medium text-charcoal/85 tabular-nums">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rosewood animate-pulse"></span>
+                        <span id="live-ticking-clock">00 цаг 00 мин 00 сек</span>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 text-center border border-gold/20 shadow-[0_8px_30px_rgb(0,0,0,0.03)] flex flex-col items-center justify-center">
+                    <div class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mb-1.5">
+                        434 <span class="text-xl font-normal text-muted">хоног</span>
+                    </div>
+                    <p class="text-sm text-muted">
+                        Анх DM бичээд
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             DATE STAMP DIVIDER (25.10.25)
+        =========================================== -->
+        <div class="reveal-section relative z-10 py-4 px-6 max-w-xs mx-auto flex items-center justify-center gap-3 text-muted/80">
+            <span class="h-px flex-1 bg-gold/30"></span>
+            <span class="bg-cream/95 px-3 py-0.5 rounded-full font-serif text-sm sm:text-base tracking-[0.25em] font-medium text-charcoal/75">25.10.25</span>
+            <span class="h-px flex-1 bg-gold/30"></span>
+        </div>
+
+        <!-- ==========================================
+             3. CHILDHOOD PHOTOS
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-4 px-6 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 max-w-2xl mx-auto items-center">
+                
+                <!-- Left Frame: Tuyaanaa -->
+                <div class="polaroid-card rounded-2xl -rotate-2">
+                    <div class="text-center mb-3">
+                        <span class="font-serif text-2xl font-semibold text-rosewood tracking-wide">Tuyaanaa</span>
+                    </div>
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-sand/60 border border-gold/15">
+                        <img id="img-tuyaanaa" src="tuyaanaa.jpg" alt="Tuyaanaa"
+                            onload="this.classList.remove('hidden'); const p = document.getElementById('placeholder-tuyaanaa'); if (p) p.classList.add('hidden');"
+                            onerror="this.classList.add('hidden'); const p = document.getElementById('placeholder-tuyaanaa'); if (p) p.classList.remove('hidden');"
+                            class="w-full h-full object-cover">
+                        
+                        <label id="placeholder-tuyaanaa" class="hidden flex flex-col items-center justify-center w-full h-full p-6 text-center cursor-pointer hover:bg-blush/30 transition">
+                            <span class="text-3xl mb-2">👧🏻</span>
+                            <span class="text-xs text-muted">Зураг оруулах</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="previewChildhoodPhoto(event, 'tuyaanaa')">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Right Frame: Buduuka -->
+                <div class="polaroid-card rounded-2xl rotate-2">
+                    <div class="text-center mb-3">
+                        <span class="font-serif text-2xl font-semibold text-charcoal tracking-wide">Buduuka</span>
+                    </div>
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-sand/60 border border-gold/15">
+                        <img id="img-buduuka" src="buduuka.jpg" alt="Buduuka"
+                            onload="this.classList.remove('hidden'); const p = document.getElementById('placeholder-buduuka'); if (p) p.classList.add('hidden');"
+                            onerror="this.classList.add('hidden'); const p = document.getElementById('placeholder-buduuka'); if (p) p.classList.remove('hidden');"
+                            class="w-full h-full object-cover">
+                        
+                        <label id="placeholder-buduuka" class="hidden flex flex-col items-center justify-center w-full h-full p-6 text-center cursor-pointer hover:bg-blush/30 transition">
+                            <span class="text-3xl mb-2">👦🏻</span>
+                            <span class="text-xs text-muted">Зураг оруулах</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="previewChildhoodPhoto(event, 'buduuka')">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Distance Route Card: Норовлин ↔ Баруун-Урт (426 км) -->
+            <div class="max-w-md mx-auto mt-8 bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-gold/20 shadow-sm">
+                <div class="text-center mb-3">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-sand/90 border border-gold/25 font-serif text-xs sm:text-sm font-semibold text-gold tracking-wider">
+                        426 км
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <!-- Left City -->
+                    <div class="text-left shrink-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rosewood ring-4 ring-rosewood/15"></span>
+                            <span class="font-serif text-base sm:text-lg font-semibold text-charcoal">Норовлин</span>
+                        </div>
+                    </div>
+
+                    <!-- Dashed Flight Path + Gliding Paper Plane -->
+                    <div class="relative flex-1 h-7 flex items-center">
+                        <div class="w-full border-t-2 border-dashed border-gold/45"></div>
+                        <div class="route-plane absolute top-1/2 text-rosewood">
+                            <svg class="w-4 h-4 fill-current drop-shadow-sm" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right City -->
+                    <div class="text-right shrink-0">
+                        <div class="flex items-center justify-end gap-1.5">
+                            <span class="font-serif text-base sm:text-lg font-semibold text-charcoal">Баруун-Урт</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-gold/15"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Golden Thread Node -->
+            <div aria-hidden="true" class="flex justify-center py-3">
+                <span class="w-1.5 h-1.5 rotate-45 bg-gold/60"></span>
+            </div>
+
+            <!-- Photos Taken Together: None 😔 -->
+            <div class="max-w-xs mx-auto">
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 border border-dashed border-gold/40 text-center shadow-sm">
+                    <p class="font-serif text-lg font-medium text-charcoal mb-1">
+                        Хамтдаа авхуулсан зургууд
+                    </p>
+                    <p class="text-base text-muted font-medium">
+                        Байхгүй 😔
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BIRTHDAYS & ZODIAC DIVIDER (Ихрүүд ♊️🤞)
+        =========================================== -->
+        <div class="reveal-section relative z-10 py-5 px-6 max-w-sm mx-auto text-center">
+            <div class="bg-cream/90 backdrop-blur-sm rounded-3xl py-3 px-4">
+                <!-- Minimalist Gemini Constellation (Castor & Pollux) -->
+                <svg class="w-28 h-20 mx-auto mb-2 overflow-visible" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ихрийн орд">
+                    <!-- Constellation Lines -->
+                    <path d="M40 16 L80 20 M40 16 L34 38 L28 62 M34 38 L46 58 M80 20 L84 42 L76 66 M84 42 L95 60 M34 38 L84 42"
+                        stroke="#C5A059" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Twin Main Stars (Castor & Pollux) -->
+                    <circle cx="40" cy="16" r="5" fill="#C5A059" fill-opacity="0.18"/>
+                    <circle cx="40" cy="16" r="2.3" fill="#C5A059"/>
+                    <circle cx="80" cy="20" r="5" fill="#C5A059" fill-opacity="0.18"/>
+                    <circle cx="80" cy="20" r="2.3" fill="#C5A059"/>
+                    <!-- Secondary Stars -->
+                    <circle cx="34" cy="38" r="1.5" fill="#C5A059" fill-opacity="0.8"/>
+                    <circle cx="84" cy="42" r="1.5" fill="#C5A059" fill-opacity="0.8"/>
+                    <circle cx="28" cy="62" r="1.3" fill="#C5A059" fill-opacity="0.65"/>
+                    <circle cx="46" cy="58" r="1.3" fill="#C5A059" fill-opacity="0.65"/>
+                    <circle cx="76" cy="66" r="1.3" fill="#C5A059" fill-opacity="0.65"/>
+                    <circle cx="95" cy="60" r="1.3" fill="#C5A059" fill-opacity="0.65"/>
+                </svg>
+
+                <div class="flex items-center justify-center gap-3 text-muted/80 mb-1">
+                    <span class="h-px flex-1 bg-gold/30"></span>
+                    <span class="font-serif text-sm sm:text-base tracking-[0.2em] font-medium text-charcoal/80">
+                        09.05.29 &nbsp;•&nbsp; 09.06.15
+                    </span>
+                    <span class="h-px flex-1 bg-gold/30"></span>
+                </div>
+                <p class="text-sm font-medium text-charcoal/75 tracking-wide">
+                    Ихрүүд ♊️🤞
+                </p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             4. 3 FACTS CARDS (No Heading)
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-5 px-6 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Fact 1 -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 border border-gold/15 shadow-sm flex flex-col items-center text-center justify-center">
+                    <div class="text-2xl mb-2.5">🫐</div>
+                    <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                        Чамд нэрстэй юу ч өгсөн хайрцаг ууттай нь идчих байх аа
+                    </p>
+                </div>
+
+                <!-- Fact 2 -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 border border-gold/15 shadow-sm flex flex-col items-center text-center justify-center">
+                    <div class="text-2xl mb-2.5">🎄</div>
+                    <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                        Хоёр хацар нь ичихээрээ гацуур дээр өлгөчихмөөр болдог
+                    </p>
+                </div>
+
+                <!-- Fact 3 -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 border border-gold/15 shadow-sm flex flex-col items-center text-center justify-center">
+                    <div class="text-2xl mb-2.5">✨</div>
+                    <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                        Зүгээр дандаа хөөрхөн байдаг
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Golden Thread Node -->
+        <div aria-hidden="true" class="relative z-10 flex justify-center py-2">
+            <span class="w-1.5 h-1.5 rotate-45 bg-gold/60"></span>
+        </div>
+
+        <!-- ==========================================
+             5. SPOTIFY PLAYLIST LINK
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-4 px-6 max-w-xl mx-auto">
+            <a href="https://open.spotify.com/playlist/3VpceG5qSr3fckEc74pytM?si=5HKPIOQJT6eSOJ9Yv8Rx8A&utm_source=copy-link&pi=RDhE1eMtRFG43&sci=spotify%3Acard-config%3A1tiNkddJPYsLNNuPtnAOgT"
+               target="_blank" rel="noopener noreferrer"
+               class="group block bg-white/95 backdrop-blur-sm hover:bg-[#F9FBF9] rounded-3xl p-6 border border-gold/20 hover:border-[#1DB954]/50 shadow-sm transition-all duration-300">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-[#1DB954]/12 text-[#1DB954] flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                        </div>
+                        <p class="font-medium text-sm sm:text-base text-charcoal leading-snug">
+                            Чамд хаягдаад эморхдоо сонсдог плейлистийг маань харах уу?
+                        </p>
+                    </div>
+                    <span class="text-muted group-hover:text-[#1DB954] group-hover:translate-x-1 transition text-lg shrink-0">
+                        &rarr;
+                    </span>
+                </div>
+            </a>
+        </section>
+
+        <!-- Golden Thread Node -->
+        <div aria-hidden="true" class="relative z-10 flex justify-center py-2">
+            <span class="w-1.5 h-1.5 rotate-45 bg-gold/60"></span>
+        </div>
+
+        <!-- ==========================================
+             7. GIFT VOUCHER SCRATCH CARD (High-DPI Crisp "Хусаарай")
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-5 px-6 max-w-md mx-auto">
+            <div id="scratch-container" class="relative w-full h-44 rounded-3xl overflow-hidden shadow-md border border-gold/40 bg-gradient-to-br from-[#FFFDF8] via-white to-[#F9F2E7] select-none mx-auto">
+                <!-- Revealed Voucher Underneath -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mb-2">
+                        Бэлгийн ваучер
+                    </span>
+                    <p class="font-serif text-xl sm:text-2xl font-semibold text-charcoal leading-snug">
+                        Чиний хүссэн 1 зүйлийг ямар ч үг дуугүй биелүүлэх эрх
+                    </p>
+                </div>
+
+                <!-- High-DPI Scratchable Surface -->
+                <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             8. INTERACTIVE 2027 CHECKLIST
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-5 px-6 max-w-md mx-auto">
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-gold/20 shadow-sm">
+                <div class="flex items-center justify-between mb-5">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal">
+                        2027 Checklist
+                    </h3>
+                    <span id="checklist-counter" class="text-xs font-medium text-muted bg-sand px-2.5 py-1 rounded-full">
+                        0 / 4
+                    </span>
+                </div>
+
+                <ul id="checklist-items" class="space-y-3">
+                    <li onclick="toggleCheckItem(this)" class="check-row flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream hover:bg-sand/60 border border-gold/15 cursor-pointer transition select-none">
+                        <span class="check-box w-5 h-5 rounded-md border-2 border-rosewood/60 flex items-center justify-center text-white text-xs transition shrink-0"></span>
+                        <span class="check-label text-sm sm:text-base text-charcoal transition">Хамт зураг даруулах</span>
+                    </li>
+
+                    <li onclick="toggleCheckItem(this)" class="check-row flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream hover:bg-sand/60 border border-gold/15 cursor-pointer transition select-none">
+                        <span class="check-box w-5 h-5 rounded-md border-2 border-rosewood/60 flex items-center justify-center text-white text-xs transition shrink-0"></span>
+                        <span class="check-label text-sm sm:text-base text-charcoal transition">Хотоор date?</span>
+                    </li>
+
+                    <li onclick="toggleCheckItem(this)" class="check-row flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream hover:bg-sand/60 border border-gold/15 cursor-pointer transition select-none">
+                        <span class="check-box w-5 h-5 rounded-md border-2 border-rosewood/60 flex items-center justify-center text-white text-xs transition shrink-0"></span>
+                        <span class="check-label text-sm sm:text-base text-charcoal transition">Тоглолт хамт үзэх</span>
+                    </li>
+
+                    <li onclick="toggleCheckItem(this)" class="check-row flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream hover:bg-sand/60 border border-gold/15 cursor-pointer transition select-none">
+                        <span class="check-box w-5 h-5 rounded-md border-2 border-rosewood/60 flex items-center justify-center text-white text-xs transition shrink-0"></span>
+                        <span class="check-label text-sm sm:text-base text-charcoal transition">Дахиж хаягдахгүй байх (за хаягдсан ч яах вэ 😅)</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             POETIC LINE 2 (Above Envelope)
+        =========================================== -->
+        <div class="reveal-section relative z-10 pt-5 pb-3 px-6 max-w-xl mx-auto text-center">
+            <div class="inline-block bg-cream/90 backdrop-blur-sm px-5 py-2.5 rounded-2xl">
+                <p class="font-serif italic text-lg sm:text-xl text-charcoal/80 leading-relaxed">
+                    «Чи үгүй шөнүүд дэндүү урт, чимээгүй нь хүртэл чиний нэрийг хэлэх шиг тод...»
+                </p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             6. ENVELOPE, HANDWRITTEN LETTER & VOICE NOTE
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-4 px-6 max-w-2xl mx-auto">
+            <!-- Envelope Closed View -->
+            <div id="envelope-container" onclick="openEnvelope()" class="envelope-wrapper" aria-label="Дугтуй">
+                <div class="envelope-sides"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">
+                    <span class="text-amber-100/90 text-lg">🤍</span>
+                </div>
+            </div>
+
+            <!-- Opened Vintage Handwritten Letter -->
+            <div id="letter-opened" class="hidden vintage-paper rounded-2xl p-7 sm:p-12 transition-all duration-700">
+                <div id="letter-text" class="font-hand text-xl sm:text-[25px] text-[#3B2E22] leading-[38px] whitespace-pre-line"></div>
+                
+                <div class="mt-6 pt-4 border-t border-[#8B6D47]/20 flex items-center justify-between">
+                    <span class="font-hand text-lg text-[#5C4936]">2027.01.01</span>
+                    <button onclick="toggleLetterEditor()" class="text-[11px] text-[#7A6248]/70 hover:text-[#3B2E22] transition">
+                        ✏️ Засах
+                    </button>
+                </div>
+
+                <div id="letter-editor-box" class="hidden mt-3">
+                    <textarea id="custom-letter-input" rows="5" placeholder="Энд захидлаа бичээрэй..."
+                        oninput="updateLiveLetter(this.value)"
+                        class="w-full rounded-xl border border-[#8B6D47]/30 bg-[#FAF3E6] p-3 text-sm text-[#3B2E22] focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Personal Voice Note Player (voice.mp3) -->
+            <div class="max-w-md mx-auto mt-8">
+                <div id="voice-card" class="bg-white/95 rounded-full px-5 py-3.5 border border-gold/25 shadow-sm flex items-center justify-between gap-3">
+                    <button id="voice-play-btn" onclick="toggleVoiceNote()"
+                        class="w-10 h-10 rounded-full bg-rosewood text-white flex items-center justify-center shrink-0 hover:opacity-90 active:scale-95 transition shadow-sm">
+                        <span id="voice-icon" class="text-sm ml-0.5">▶</span>
+                    </button>
+
+                    <!-- Waveform Bars -->
+                    <div id="voice-wave" class="flex items-center justify-center gap-1 flex-1 h-6 overflow-hidden">
+                        <span class="voice-bar" style="animation-delay: 0.05s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.15s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.25s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.35s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.10s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.30s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.20s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.40s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.12s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.28s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.18s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.32s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.08s"></span>
+                        <span class="voice-bar" style="animation-delay: 0.22s"></span>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="voice-time" class="text-xs font-medium text-muted tabular-nums">🎙️</span>
+                        <!-- Discreet test picker for Preview -->
+                        <label title="Аудио файл сонгож турших" class="cursor-pointer text-xs text-muted/60 hover:text-charcoal px-1">
+                            +
+                            <input type="file" accept="audio/*" class="hidden" onchange="loadCustomVoice(event)">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Glowing Stars + Interactive 7th Star -->
+            <div class="mt-7 text-center">
+                <div onclick="lightSeventhStar()" role="button" tabindex="0" aria-label="7 дахь од"
+                    class="inline-flex items-center justify-center gap-3 sm:gap-4 px-5 py-2.5 rounded-full bg-white/95 backdrop-blur-sm hover:bg-white border border-gold/20 shadow-sm cursor-pointer transition select-none group">
+                    <span class="text-gold text-base sm:text-lg drop-shadow-[0_0_6px_rgba(197,160,89,0.5)]">✦</span>
+                    <span class="text-gold text-base sm:text-lg drop-shadow-[0_0_6px_rgba(197,160,89,0.5)]">✦</span>
+                    <span class="text-gold text-base sm:text-lg drop-shadow-[0_0_6px_rgba(197,160,89,0.5)]">✦</span>
+                    <span class="text-gold text-base sm:text-lg drop-shadow-[0_0_6px_rgba(197,160,89,0.5)]">✦</span>
+                    <span class="text-gold text-base sm:text-lg drop-shadow-[0_0_6px_rgba(197,160,89,0.5)]">✦</span>
+                    <span class="text-gold text-base sm:text-lg drop-shadow-[0_0_6px_rgba(197,160,89,0.5)]">✦</span>
+                    <span id="seventh-star" class="text-gold/30 group-hover:text-gold/60 text-base sm:text-lg transition-all duration-500">✦</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CUTE FLOWER CAT SURPRISE
+        =========================================== -->
+        <section class="reveal-section relative z-10 py-3 px-6 max-w-xs mx-auto">
+            <div class="bg-white rounded-3xl p-5 border border-gold/20 shadow-sm text-center">
+                <img id="img-cat" src="cat.jpg" alt="Чамд"
+                    onload="this.classList.remove('hidden'); const p = document.getElementById('placeholder-cat'); if (p) p.classList.add('hidden');"
+                    onerror="this.classList.add('hidden'); const p = document.getElementById('placeholder-cat'); if (p) p.classList.remove('hidden');"
+                    class="w-44 h-44 sm:w-48 sm:h-48 mx-auto object-contain rounded-2xl">
+
+                <label id="placeholder-cat" class="hidden flex flex-col items-center justify-center w-44 h-44 mx-auto rounded-2xl bg-cream/70 border border-dashed border-gold/30 cursor-pointer hover:bg-blush/25 transition p-4">
+                    <span class="text-3xl mb-1.5">🐱💐</span>
+                    <span class="text-xs text-muted">Зураг оруулах</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="previewChildhoodPhoto(event, 'cat')">
+                </label>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             9. SECRET COMPLETION SIGNAL FOOTER
+        =========================================== -->
+        <footer class="reveal-section relative z-10 pt-5 pb-4 px-6 max-w-md mx-auto text-center">
+            <p class="inline-block bg-cream/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm text-muted/85 tracking-wide">
+                Уншаад дууссан бол <span class="text-base align-middle">🌙</span> явуулаарай
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        /* ==========================================
+           1. LETTER CONTENT & EDITOR
+        ========================================== */
+        const DEFAULT_LETTER = `Юун түрүүнд энийг уншаад сууж байгаа чамд баярлалаа. Бага ангидаа ээждээ мартын наймнаар захиа бичсэнээс хойш ингэж өөрөө хүсэж бичиж байгаа анхны захиа болохоор хаанаас эхлэхээ сайн мэдэхгүй байна л даа. Гэхдээ ямартай ч одоогоор чамайг маш их санаж байна. Ноднин энэ өдөр энэ цагт надад өгсөн мэдрэмжийг чинь магадгүй өгч чадахгүй байх аа. Яасан их баярласан гэж санана аа.
+
+Яг хамт байсан хугацаа хэдий бага ч гэлээ, анх бичилцэж эхэлсэн тэр өдрөөс хойш жил хоёр сар гаран өнгөрчээ. Энэхэн хугацааны хооронд бүхэл бүтэн зургаан удаа нэгнээ сонгожээ. Тэр тавилан энэ тэр бол ёстой үнэн байх аа. Ердөө тэр шинэ жил дээр л гэхэд 2 удаа баг хуваахад хоёуланд нь хамт болчихдог ёстой сонин. Би гэхдээ хамт байгаагүй цаг хугацаандаа ердөө харамсдаггүй ээ. Зүгээр л одоо чи намайг гээд байж байгаад хангалттай жаргалтай л байна. Би бол чамд гомдож чадахгүй юм билээ. Ямар сайндаа одоо надад хамаагүй ээ гэчхээд л шөнөжин Солонгос кино үзээд хэвтчихнэ, зүрх дарсан repost хийсэн reel post-уудыг нь байнга шалгаад л. Чамд бол хаягдах нь хүртэл гоё оо.
+
+За тэгээд зөндөө юм бичих гэсэн би зөндөө юм бичиж чаддаг хүн биш юм байна аа. Ямар ч байсан хэлмээр зүйл байвал би гэдэг хүн байгаа шүү гэж санаасай л гэж хүсдэг дээ.
+
+Хайртай шүү, үнсье.
+Шинэ ондоо зөндөө цуг байгаасай.`;
+
+        function initLetter() {
+            const letterTextEl = document.getElementById('letter-text');
+            const letterInputEl = document.getElementById('custom-letter-input');
+            if (letterTextEl) letterTextEl.textContent = DEFAULT_LETTER;
+            if (letterInputEl) letterInputEl.value = DEFAULT_LETTER;
+        }
+
+        window.openEnvelope = function () {
+            const env = document.getElementById('envelope-container');
+            const letter = document.getElementById('letter-opened');
+            if (!env || !letter) return;
+            env.classList.add('opening');
+            setTimeout(() => {
+                env.classList.add('hidden');
+                letter.classList.remove('hidden');
+            }, 620);
+        };
+
+        window.toggleLetterEditor = function () {
+            const box = document.getElementById('letter-editor-box');
+            if (box) box.classList.toggle('hidden');
+        };
+
+        window.updateLiveLetter = function (val) {
+            const letterTextEl = document.getElementById('letter-text');
+            if (letterTextEl) letterTextEl.textContent = val;
+        };
+
+        /* ==========================================
+           2. FIREWORKS VIDEO & FALLBACK CANVAS
+        ========================================== */
+        const fireworkVideo = document.getElementById('fireworkVideo');
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
+        let fwParticles = [];
+        let fwAnimId = null;
+        let fwInterval = null;
+
+        function startFallbackFireworks() {
+            if (!fwCanvas || !fwCtx) return;
+            fwCanvas.classList.remove('hidden');
+            if (fireworkVideo) fireworkVideo.classList.add('hidden');
+
+            function resizeFw() {
+                fwCanvas.width = window.innerWidth;
+                fwCanvas.height = window.innerHeight;
+            }
+            resizeFw();
+            window.addEventListener('resize', resizeFw);
+
+            const colors = ['#FFF8E7', '#F6D365', '#E6B980', '#FFFFFF', '#FFD89B'];
+
+            function spawnBurst() {
+                const cx = fwCanvas.width * (0.2 + Math.random() * 0.6);
+                const cy = fwCanvas.height * (0.18 + Math.random() * 0.42);
+                const count = 65;
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+                    const speed = 1.4 + Math.random() * 4.2;
+                    fwParticles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: 0.011 + Math.random() * 0.012,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        size: 1.5 + Math.random() * 1.8
+                    });
+                }
+            }
+
+            if (!fwInterval) {
+                spawnBurst();
+                fwInterval = setInterval(spawnBurst, 1800);
+            }
+
+            function loopFw() {
+                fwCtx.fillStyle = 'rgba(7, 9, 15, 0.22)';
+                fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+                for (let i = fwParticles.length - 1; i >= 0; i--) {
+                    const p = fwParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.035;
+                    p.vx *= 0.985;
+                    p.vy *= 0.985;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        fwParticles.splice(i, 1);
+                        continue;
+                    }
+                    fwCtx.save();
+                    fwCtx.globalAlpha = p.alpha;
+                    fwCtx.fillStyle = p.color;
+                    fwCtx.beginPath();
+                    fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    fwCtx.fill();
+                    fwCtx.restore();
+                }
+                fwAnimId = requestAnimationFrame(loopFw);
+            }
+            if (!fwAnimId) loopFw();
+        }
+
+        function stopFallbackFireworks() {
+            if (fwInterval) {
+                clearInterval(fwInterval);
+                fwInterval = null;
+            }
+            if (fwAnimId) {
+                cancelAnimationFrame(fwAnimId);
+                fwAnimId = null;
+            }
+        }
+
+        if (fireworkVideo) {
+            fireworkVideo.muted = true;
+            fireworkVideo.volume = 0;
+            fireworkVideo.addEventListener('error', startFallbackFireworks);
+            fireworkVideo.play().catch(() => {
+                // Autoplay blocked or file missing; check error state
+                if (fireworkVideo.error || fireworkVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                    startFallbackFireworks();
+                }
+            });
+        }
+
+        window.loadCustomFireworkVideo = function (event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file || !fireworkVideo) return;
+            const url = URL.createObjectURL(file);
+            stopFallbackFireworks();
+            if (fwCanvas) fwCanvas.classList.add('hidden');
+            fireworkVideo.classList.remove('hidden');
+            fireworkVideo.src = url;
+            fireworkVideo.muted = true;
+            fireworkVideo.volume = 0;
+            fireworkVideo.load();
+            fireworkVideo.play().catch(() => {});
+        };
+
+        /* ==========================================
+           3. BACKGROUND PLAYLIST & TRANSITION
+        ========================================== */
+        const bgTracks = [
+            { title: 'Choidog - Taaraldah baih', src: 'song1.mp3' },
+            { title: '290 - Years', src: 'song2.mp3' },
+            { title: 'Enerel - Uur sawsana', src: 'song3.mp3' },
+            { title: '290 - Rmmbr mi?', src: 'song4.mp3' },
+            { title: 'Enerel - Pacific', src: 'song5.mp3' },
+            { title: '10CM - Spring Snow', src: 'song6.mp3' },
+            { title: 'Saffron Bane - Obsessed', src: 'song7.mp3' },
+            { title: 'Opozit - NeehTiimGOYbaidagDaaTee', src: 'song8.mp3' }
+        ];
+        let currentTrackIdx = 0;
+        let isBgPlaying = false;
+        let wasBgPlayingBeforeVoice = false;
+        const bgAudio = document.getElementById('bg-audio');
+
+        function updateMiniPlayerUI() {
+            const nameEl = document.getElementById('mini-track-name');
+            const btnEl = document.getElementById('mini-play-btn');
+            const discEl = document.getElementById('mini-disc');
+            if (nameEl) nameEl.textContent = bgTracks[currentTrackIdx].title;
+            if (btnEl) btnEl.textContent = isBgPlaying ? '❚❚' : '▶';
+            if (discEl) {
+                if (isBgPlaying) discEl.classList.remove('paused-spin');
+                else discEl.classList.add('paused-spin');
+            }
+        }
+
+        function playBgTrack(idx, autoStart = true) {
+            currentTrackIdx = (idx + bgTracks.length) % bgTracks.length;
+            if (bgAudio) {
+                bgAudio.src = bgTracks[currentTrackIdx].src;
+                bgAudio.volume = 0.45;
+                if (autoStart) {
+                    bgAudio.play().then(() => {
+                        isBgPlaying = true;
+                        updateMiniPlayerUI();
+                    }).catch(() => {
+                        isBgPlaying = false;
+                        updateMiniPlayerUI();
+                    });
+                }
+            }
+            updateMiniPlayerUI();
+        }
+
+        if (bgAudio) {
+            bgAudio.addEventListener('ended', () => {
+                playBgTrack(currentTrackIdx + 1, true);
+            });
+            bgAudio.addEventListener('error', () => {
+                isBgPlaying = false;
+                updateMiniPlayerUI();
+            });
+        }
+
+        window.toggleBgAudio = function () {
+            if (!bgAudio) return;
+            if (isBgPlaying) {
+                bgAudio.pause();
+                isBgPlaying = false;
+                updateMiniPlayerUI();
+            } else {
+                if (!bgAudio.src) {
+                    playBgTrack(currentTrackIdx, true);
+                } else {
+                    bgAudio.play().then(() => {
+                        isBgPlaying = true;
+                        updateMiniPlayerUI();
+                    }).catch(() => {});
+                }
+            }
+        };
+
+        window.nextBgTrack = function () {
+            playBgTrack(currentTrackIdx + 1, true);
+        };
+
+        window.enterMainSite = function () {
+            const overlay = document.getElementById('fireworks-overlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                overlay.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 950);
+            }
+            playBgTrack(0, true);
+            initScratchCard();
+        };
+
+        window.triggerFireworksReplay = function () {
+            const overlay = document.getElementById('fireworks-overlay');
+            if (!overlay) return;
+            overlay.classList.remove('hidden');
+            overlay.style.pointerEvents = 'auto';
+            requestAnimationFrame(() => {
+                overlay.style.opacity = '1';
+            });
+            if (fireworkVideo && !fireworkVideo.classList.contains('hidden')) {
+                fireworkVideo.currentTime = 0;
+                fireworkVideo.muted = true;
+                fireworkVideo.play().catch(() => {});
+            } else {
+                startFallbackFireworks();
+            }
+        };
+
+        /* ==========================================
+           4. CHILDHOOD PHOTO PREVIEW HELPER
+        ========================================== */
+        window.previewChildhoodPhoto = function (event, who) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const img = document.getElementById(`img-${who}`);
+            const placeholder = document.getElementById(`placeholder-${who}`);
+            if (img) {
+                img.src = URL.createObjectURL(file);
+                img.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+        };
+
+        /* ==========================================
+           5. VOICE NOTE PLAYER (voice.mp3)
+        ========================================== */
+        const voiceAudio = document.getElementById('voice-audio');
+        let isVoicePlaying = false;
+
+        function setVoiceUI(playing) {
+            isVoicePlaying = playing;
+            const icon = document.getElementById('voice-icon');
+            const card = document.getElementById('voice-card');
+            if (icon) icon.textContent = playing ? '❚❚' : '▶';
+            if (card) {
+                if (playing) card.classList.add('voice-playing');
+                else card.classList.remove('voice-playing');
+            }
+        }
+
+        if (voiceAudio) {
+            voiceAudio.addEventListener('loadedmetadata', () => {
+                const timeEl = document.getElementById('voice-time');
+                if (timeEl && isFinite(voiceAudio.duration)) {
+                    const sec = Math.round(voiceAudio.duration);
+                    timeEl.textContent = `0:${sec < 10 ? '0' : ''}${sec}`;
+                }
+            });
+            voiceAudio.addEventListener('ended', () => {
+                setVoiceUI(false);
+                if (wasBgPlayingBeforeVoice && bgAudio) {
+                    bgAudio.play().then(() => {
+                        isBgPlaying = true;
+                        updateMiniPlayerUI();
+                    }).catch(() => {});
+                }
+            });
+            voiceAudio.addEventListener('error', () => {
+                setVoiceUI(false);
+            });
+        }
+
+        window.toggleVoiceNote = function () {
+            if (!voiceAudio) return;
+            if (isVoicePlaying) {
+                voiceAudio.pause();
+                setVoiceUI(false);
+                if (wasBgPlayingBeforeVoice && bgAudio) {
+                    bgAudio.play().then(() => {
+                        isBgPlaying = true;
+                        updateMiniPlayerUI();
+                    }).catch(() => {});
+                }
+            } else {
+                wasBgPlayingBeforeVoice = isBgPlaying;
+                if (isBgPlaying && bgAudio) {
+                    bgAudio.pause();
+                    isBgPlaying = false;
+                    updateMiniPlayerUI();
+                }
+                voiceAudio.play().then(() => {
+                    setVoiceUI(true);
+                }).catch(() => {
+                    setVoiceUI(false);
+                });
+            }
+        };
+
+        window.loadCustomVoice = function (event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file || !voiceAudio) return;
+            voiceAudio.src = URL.createObjectURL(file);
+            voiceAudio.load();
+            window.toggleVoiceNote();
+        };
+
+        /* ==========================================
+           6. HIGH-DPI SCRATCH CARD ("Хусаарай")
+        ========================================== */
+        let scratchInitialized = false;
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            const container = document.getElementById('scratch-container');
+            if (!canvas || !container || scratchInitialized) return;
+
+            const rect = container.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            scratchInitialized = true;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 3);
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            // Brushed warm gold foil surface
+            const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+            grad.addColorStop(0, '#DFC07D');
+            grad.addColorStop(0.35, '#C5A059');
+            grad.addColorStop(0.65, '#E4C788');
+            grad.addColorStop(1, '#B89146');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            // Subtle shimmer diagonal stripes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 1;
+            for (let i = -rect.height; i < rect.width + rect.height; i += 14) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + rect.height, rect.height);
+                ctx.stroke();
+            }
+
+            // Crisp label text
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 22px "Playfair Display", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(72, 52, 18, 0.28)';
+            ctx.shadowBlur = 6;
+            ctx.fillText('Хусаарай', rect.width / 2, rect.height / 2);
+            ctx.shadowBlur = 0;
+
+            let isDrawing = false;
+            let strokeCount = 0;
+
+            function getPos(e) {
+                const r = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - r.left,
+                    y: clientY - r.top
+                };
+            }
+
+            function scratchAt(pos) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+                ctx.fill();
+                strokeCount++;
+                if (strokeCount % 18 === 0) {
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    let cleared = 0;
+                    const step = 32;
+                    for (let i = 3; i < imgData.length; i += 4 * step) {
+                        if (imgData[i] === 0) cleared++;
+                    }
+                    const totalSampled = imgData.length / (4 * step);
+                    if (cleared / totalSampled > 0.52) {
+                        canvas.style.transition = 'opacity 0.6s ease';
+                        canvas.style.opacity = '0';
+                        setTimeout(() => canvas.remove(), 650);
+                    }
+                }
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                scratchAt(getPos(e));
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                scratchAt(getPos(e));
+            });
+            window.addEventListener('mouseup', () => {
+                isDrawing = false;
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                scratchAt(getPos(e));
+            }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                scratchAt(getPos(e));
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => {
+                isDrawing = false;
+            });
+        }
+
+        /* ==========================================
+           7. INTERACTIVE CHECKLIST
+        ========================================== */
+        window.toggleCheckItem = function (row) {
+            if (!row) return;
+            const box = row.querySelector('.check-box');
+            const label = row.querySelector('.check-label');
+            const isChecked = row.classList.toggle('checked');
+
+            if (box) {
+                if (isChecked) {
+                    box.classList.add('bg-rosewood', 'border-rosewood');
+                    box.textContent = '✓';
+                } else {
+                    box.classList.remove('bg-rosewood', 'border-rosewood');
+                    box.textContent = '';
+                }
+            }
+            if (label) {
+                if (isChecked) label.classList.add('line-through', 'text-muted');
+                else label.classList.remove('line-through', 'text-muted');
+            }
+
+            const total = document.querySelectorAll('#checklist-items .check-row').length;
+            const done = document.querySelectorAll('#checklist-items .check-row.checked').length;
+            const counter = document.getElementById('checklist-counter');
+            if (counter) counter.textContent = `${done} / ${total}`;
+        };
+
+        /* ==========================================
+           8. 7TH STAR & AMBIENT SNOW/GOLD PARTICLES
+        ========================================== */
+        window.lightSeventhStar = function () {
+            const star = document.getElementById('seventh-star');
+            if (star) {
+                star.classList.remove('text-gold/30', 'group-hover:text-gold/60');
+                star.classList.add('text-rosewood', 'scale-125', 'drop-shadow-[0_0_10px_rgba(183,110,121,0.75)]');
+            }
+        };
+
+        const ambientCanvas = document.getElementById('ambient-particles-canvas');
+        if (ambientCanvas) {
+            const aCtx = ambientCanvas.getContext('2d');
+            function resizeAmbient() {
+                ambientCanvas.width = window.innerWidth;
+                ambientCanvas.height = window.innerHeight;
+            }
+            resizeAmbient();
+            window.addEventListener('resize', resizeAmbient);
+
+            const specks = Array.from({ length: 34 }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: 1.2 + Math.random() * 2.2,
+                vy: 0.25 + Math.random() * 0.45,
+                vx: (Math.random() - 0.5) * 0.3,
+                isGold: Math.random() > 0.45,
+                alpha: 0.25 + Math.random() * 0.4
+            }));
+
+            function animateAmbient() {
+                aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+                for (const s of specks) {
+                    s.y += s.vy;
+                    s.x += s.vx;
+                    if (s.y > ambientCanvas.height + 6) {
+                        s.y = -6;
+                        s.x = Math.random() * ambientCanvas.width;
+                    }
+                    if (s.x < -6) s.x = ambientCanvas.width + 6;
+                    if (s.x > ambientCanvas.width + 6) s.x = -6;
+
+                    aCtx.beginPath();
+                    aCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    aCtx.fillStyle = s.isGold
+                        ? `rgba(197, 160, 89, ${s.alpha})`
+                        : `rgba(255, 255, 255, ${s.alpha + 0.25})`;
+                    aCtx.fill();
+                }
+                requestAnimationFrame(animateAmbient);
+            }
+            animateAmbient();
+        }
+
+        /* ==========================================
+           9. LIVE TICKING CLOCK & SCROLL REVEAL
+        ========================================== */
+        function startLiveClock() {
+            const clockEl = document.getElementById('live-ticking-clock');
+            if (!clockEl) return;
+
+            function updateClock() {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                clockEl.textContent = `${h} цаг ${m} мин ${s} сек`;
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initLetter();
+            initScratchCard();
+            startLiveClock();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-section').forEach((sec) => {
+                observer.observe(sec);
+            });
+        });
+    </script>
+</body>
+</html>

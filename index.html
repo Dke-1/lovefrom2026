@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2027 оныг хамтдаа угтаж байгаад баярлалаа</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="💌">
+    <meta property="og:description" content=" ">
+    <meta property="og:type" content="website">
+    <title>💌</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts with Full Mongolian Cyrillic (ө, ү) Support -->
@@ -370,7 +374,7 @@
                         <span class="font-serif text-2xl font-semibold text-rosewood tracking-wide">Tuyaanaa</span>
                     </div>
                     <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-sand/60 border border-gold/15">
-                        <img id="img-tuyaanaa" src="tuyaanaa.jpg" alt="Tuyaanaa"
+                        <img id="img-tuyaanaa" data-src="tuyaanaa.jpg" alt="Tuyaanaa"
                             onload="this.classList.remove('hidden'); const p = document.getElementById('placeholder-tuyaanaa'); if (p) p.classList.add('hidden');"
                             onerror="this.classList.add('hidden'); const p = document.getElementById('placeholder-tuyaanaa'); if (p) p.classList.remove('hidden');"
                             class="w-full h-full object-cover">
@@ -389,7 +393,7 @@
                         <span class="font-serif text-2xl font-semibold text-charcoal tracking-wide">Buduuka</span>
                     </div>
                     <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-sand/60 border border-gold/15">
-                        <img id="img-buduuka" src="buduukaa.jpg" alt="Buduuka"
+                        <img id="img-buduuka" data-src="buduukaa.jpg" alt="Buduuka"
                             onload="this.classList.remove('hidden'); const p = document.getElementById('placeholder-buduuka'); if (p) p.classList.add('hidden');"
                             onerror="this.classList.add('hidden'); const p = document.getElementById('placeholder-buduuka'); if (p) p.classList.remove('hidden');"
                             class="w-full h-full object-cover">
@@ -1308,6 +1312,9 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('img[data-src]').forEach((img) => {
+                img.src = img.getAttribute('data-src');
+            });
             initLetter();
             initScratchCard();
             startLiveClock();
